@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<body>
+    <p style="color: cadetblue;">Hello Carol! Today we will be learning about Arrays. Take a look at the code I have written and see how it first mutliplys all the value by 17 and then based on the button you press, gives the new value in descending or ascending order!</p>
+    <p id="product_value"></p>
+
+    <button onclick="ascending()">Ascending Order</button>
+    <button onclick="descending()">Descending Order</button>
+    <p id="result"></p>
+
+    <script>
+        var numbers = [287, 62, 19, 82];
+
+        function multiplyBy17(num) {
+            return num * 17;
+        }
+        var NewArray = numbers.map(multiplyBy17);
+        document.getElementById("product_value").innerHTML = NewArray;
+
+        function ascending() {
+            NewArray.sort(function (a, b) { return a - b; });
+            document.getElementById("result").innerHTML = NewArray;
+        }
+
+        function descending() {
+            NewArray.sort(function (a, b) { return b - a; });
+            document.getElementById("result").innerHTML = NewArray;
+        }
+    </script>
+    <p>As you can see, we first take a set of numbers, multiply them by 17 and then after that we map those numbers and then sort them in ascending and descending order. After that, based on the button you press, it displays the output.</p>
+</body>
+</html>
